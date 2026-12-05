@@ -239,6 +239,12 @@ button,input,select{font:inherit;color:inherit}
 .hero-pts li{position:relative;padding-left:22px;font-size:clamp(14px,3.8vw,16.5px);font-weight:700;color:#fff;line-height:1.4;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .hero-pts li:before{content:"";position:absolute;left:2px;top:.32em;width:12px;height:7px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
 .hero-pts b{color:var(--gold)}
+.hero-pill .sep{font-style:normal;opacity:.7}
+@media (max-width:719px){.hero-pill{flex-direction:column;align-items:flex-start;border-radius:16px;gap:2px}.hero-pill .sep{display:none}}
+.hero-pill{font-size:clamp(14px,4vw,19px);padding:9px 18px;border-width:1.5px;flex-wrap:wrap;row-gap:2px}
+.hero-lead{font-size:clamp(17px,4.6vw,23px);font-weight:700;color:#fff}
+.hero-lead b{color:var(--gold)}
+.trio .hot{background:rgba(226,104,58,.22);border-color:var(--cta)}
 .sub-p{font-size:14px;color:var(--sub);font-weight:600;margin:4px 0 14px}
 .comm{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
 .comm::-webkit-scrollbar{display:none}
@@ -415,15 +421,14 @@ footer p+p{margin-top:6px}
   <div class="wrap">
     <div>
       <div class="hero-copy">
-        <span class="eyebrow-pill"><b>즉시입주 가능</b> · 용산국제업무지구 바로 앞</span>
+        <span class="eyebrow-pill hero-pill"><b>용산국제업무지구 바로 앞</b><i class="sep">·</i>마지막 한정 세대 할인</span>
         <h1 class="h"><span class="sm">DK밸리뷰 용산</span>원분양가 대비<br>최대 <em>34%</em> 할인</h1>
-        <p class="lead">전세보증금으로 잔금 납부 가능<br>선등기 진행 조건 · 갭투자 가능</p>
-        <ul class="hero-pts"><li>용산 동일 면적 대비 최저 분양가</li><li>용산 마지막 1억원대 두룸 투자</li><li>마지막 한정 세대 파격 할인 분양</li><li><b>즉시입주 가능</b></li></ul>
+        <p class="lead hero-lead">용산 동일 면적 <b>최저 분양가!</b><br>한강로 마지막 투자금 <b>1억원대~</b>부터</p>
       </div>
       <div class="trio">
         <div><b>최대 34%</b><span>원분양가 대비<br>할인 분양</span></div>
         <div><b>전세금</b><span>전세보증금으로<br>잔금 납부</span></div>
-        <div><b>선등기</b><span>선등기 진행<br>갭투자 가능</span></div>
+        <div class="hot"><b>즉시입주</b><span>즉시입주 가능<br>갭투자 가능</span></div>
       </div>
       <div class="hero-btns">
         <a href="#apply-top" class="btn btn-cta" data-cta="hero">관심고객 등록</a>
