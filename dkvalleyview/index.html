@@ -761,7 +761,7 @@ footer p+p{margin-top:6px}
       <dl class="agree-detail">
         <dt>수집 목적</dt><dd>분양 상담 및 방문 예약 안내</dd>
         <dt>수집 항목</dt><dd>이름, 휴대폰 번호, 방문 희망 일시(선택), 관심 타입(선택)</dd>
-        <dt>자동 수집</dt><dd>접수 시각, 유입 경로(광고 매체·캠페인 등)</dd>
+        <dt>전송 방법</dt><dd>입력하신 내용은 고객님 휴대폰의 문자로 분양 상담 담당자에게 전송됩니다</dd>
         <dt>보유 기간</dt><dd>상담 종료 후 1년 (동의 철회 시 즉시 파기)</dd>
         <dt>동의 거부</dt><dd>동의하지 않으실 수 있으며, 이 경우 온라인 등록 대신 대표번호(1566-9549)로 문의해 주세요. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 전문 보기</a></dd>
       </dl>
@@ -771,8 +771,9 @@ footer p+p{margin-top:6px}
     </div>
     <div class="done" aria-live="polite">
       <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <h3>관심고객 등록이 접수되었어요</h3>
-      <p>담당자가 확인 후 빠르게 연락드리겠습니다.</p>
+      <h3>문자 앱에서 <b style="color:var(--cta)">전송</b>을 눌러주세요</h3>
+      <p>작성된 문자를 보내시면 관심고객 등록이 완료되고,<br>담당자가 확인 후 연락드립니다.</p>
+      <a href="#" class="btn btn-cta sms-again" style="margin-top:14px">문자 다시 열기</a>
       <a href="tel:15669549" class="btn btn-dark" data-call>지금 바로 전화상담</a>
     </div>
   </form>
@@ -780,8 +781,9 @@ footer p+p{margin-top:6px}
 
 <script>
 // ===== 구글 시트 접수 주소 =====
-// 앤네이처 미래도·아너스빌과 같은 접수 시트 사용 (site 값으로 현장 구분)
-const SHEET_URL='https://script.google.com/macros/s/AKfycbx4j3VSys0aEfxt21pMesvmhVKvvQCxF21hFeD0en960bWNgEY48FmvZZOIXQW5F5mjpA/exec';
+// 접수 방식: 고객 휴대폰 문자 앱으로 담당자 번호(SMS_TO)에 신청 내용을 보냅니다. (구글 시트를 쓰려면 SHEET_URL에 주소를 넣으면 시트로 전송)
+const SHEET_URL='';
+const SMS_TO='010-8787-6577';
 const SITE='DK밸리뷰 용산';
 const TEL='1566-9549';
 
@@ -845,7 +847,17 @@ async function onSubmit(e){
   if(msg){err.textContent=msg;err.style.display='block';return}
   err.style.display='none';
   if(el['hp'].value)return;
-  if(!SHEET_URL){err.textContent='온라인 접수 준비 중입니다. '+TEL+'로 전화 주시면 바로 예약 도와드릴게요.';err.style.display='block';return}
+  if(!SHEET_URL){
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(!mobile){err.textContent='관심고객 등록은 휴대폰에서 가능해요. PC에서는 '+TEL+'로 전화 주시면 바로 예약 도와드릴게요.';err.style.display='block';return}
+    const t=chosenType||el['type'].value||'',d=el['date'].value,tm=el['time'].value,{utm}=utmInfo();
+    const body='[DK밸리뷰 용산 관심고객]\n이름: '+name+'\n연락처: '+phone+(t?'\n관심타입: '+t:'')+((d||tm)?'\n방문희망: '+[d,tm].filter(Boolean).join(' '):'')+(utm.utm_source?'\n유입: '+utm.utm_source:'')+'\n개인정보 수집·이용 동의함';
+    const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const link='sms:'+SMS_TO.replace(/\D/g,'')+(ios?'&':'?')+'body='+encodeURIComponent(body);
+    document.querySelectorAll('[data-form] form').forEach(x=>{x.querySelector('.fbody').style.display='none';x.querySelector('.done').style.display='block';const r=x.querySelector('.sms-again');if(r)r.href=link});
+    try{if(window.fbq)fbq('track','Lead');if(window.gtag)gtag('event','generate_lead');}catch(_){}
+    location.href=link;return;
+  }
 
   const {utm,ref}=utmInfo();
   const data=new URLSearchParams({
